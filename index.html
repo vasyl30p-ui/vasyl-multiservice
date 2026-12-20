@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vasyl MultiService | Electricidad, Fontanería, Clima y Reformas en Tarragona</title>
+    <meta name="description" content="Vasyl MultiService: electricidad, fontanería, aire acondicionado y reparaciones en Cambrils y toda la provincia de Tarragona. Autónomo oficial, emito factura.">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050b14;
+            --bg-card: #0f1d36;
+            --bg-card-hover: #152647;
+            --accent: #f59e0b;
+            --accent-glow: rgba(245, 158, 11, 0.45);
+            --electric-blue: #38bdf8;
+            --whatsapp: #22c55e;
+            --telegram: #0088cc;
+            --danger: #ef4444;
+            --success: #16a34a;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        header {
+            background-color: rgba(5, 11, 20, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+        }
+        .logo { font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--white); }
+        .logo span { color: var(--accent); }
+        .logo-bolt { display: inline-block; animation: spark 2.5s infinite ease-in-out; }
+        @keyframes spark { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2) rotate(-5deg); filter: drop-shadow(0 0 10px #fbbf24); } }
+        nav { display: flex; gap: 1.4rem; }
+        nav a { color: #cbd5e1; text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+        nav a:hover { color: var(--accent); }
+        .header-cta { background: linear-gradient(135deg, #f59e0b, #d97706); color: #050b14; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 0.9rem; }
+
+        .hero {
+            background: radial-gradient(circle at center, rgba(15, 37, 74, 0.85) 0%, rgba(5, 11, 20, 0.96) 100%);
+            padding: 5rem 5% 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .hero-lightning { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.16; }
+        .badge { display: inline-block; background: rgba(245, 158, 11, 0.12); color: var(--accent); border: 1px solid rgba(245, 158, 11, 0.45); padding: 0.4rem 1.1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.4rem; position: relative; }
+        .hero h1 { font-size: 2.7rem; font-weight: 800; line-height: 1.2; max-width: 860px; margin: 0 auto 1.2rem; position: relative; }
+        .hero h1 span { color: var(--accent); text-shadow: 0 0 25px rgba(245, 158, 11, 0.35); }
+        .hero p { font-size: 1.12rem; color: #cbd5e1; max-width: 680px; margin: 0 auto 2.3rem; position: relative; }
+        .hero-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0.95rem 1.6rem; border-radius: 10px; font-weight: 700; font-size: 0.98rem; text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s, filter 0.2s; }
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+        .btn-whatsapp { background: var(--whatsapp); color: var(--white); }
+        .btn-telegram { background: var(--telegram); color: var(--white); }
+        .btn-accent { background: linear-gradient(135deg, #f59e0b, #d97706); color: #050b14; font-weight: 800; }
+        .btn-call { background: var(--bg-card); color: var(--white); border: 1px solid rgba(245, 158, 11, 0.45); }
+
+        .reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .trust-bar { background: rgba(9, 19, 36, 0.85); padding: 2rem 5%; border-bottom: 1px solid var(--border-subtle); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; text-align: center; }
+        .trust-item { padding: 1rem; border-radius: 12px; background: rgba(15, 29, 54, 0.5); border: 1px solid rgba(56, 189, 248, 0.12); }
+        .trust-item h3 { font-size: 1.02rem; margin-bottom: 0.3rem; }
+        .trust-item p { font-size: 0.88rem; color: var(--text-muted); }
+
+        .section { padding: 4.5rem 5%; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 2.8rem; }
+        .section-header h2 { font-size: 2.1rem; font-weight: 800; margin-bottom: 0.7rem; }
+        .section-header p { color: var(--text-muted); max-width: 650px; margin: 0 auto; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+        .service-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 2rem; position: relative; transition: transform 0.25s, border-color 0.25s; }
+        .service-card.featured { border: 2px solid var(--accent); box-shadow: 0 0 25px rgba(245, 158, 11, 0.15); }
+        .featured-tag { position: absolute; top: -12px; right: 20px; background: var(--accent); color: #050b14; font-size: 0.75rem; font-weight: 800; padding: 3px 12px; border-radius: 20px; text-transform: uppercase; }
+        .service-card:hover { transform: translateY(-5px); border-color: rgba(56, 189, 248, 0.45); }
+        .service-icon-wrap { width: 64px; height: 64px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 2.1rem; margin-bottom: 1.1rem; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); animation: floatIcon 3.5s infinite ease-in-out; }
+        @keyframes floatIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .service-card h3 { font-size: 1.35rem; margin-bottom: 1rem; }
+        .service-list { list-style: none; }
+        .service-list li { padding: 0.45rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1); font-size: 0.94rem; color: #cbd5e1; display: flex; align-items: center; gap: 9px; }
+        .service-list li:last-child { border-bottom: none; }
+        .service-list li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+
+        /* 5-FOLDER GALLERY */
+        .gallery-bg { background: rgba(9, 19, 36, 0.75); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+        .folder-tabs { display: flex; justify-content: center; gap: 0.7rem; flex-wrap: wrap; margin-bottom: 2.3rem; }
+        .folder-btn { background: var(--bg-card); border: 1px solid rgba(56, 189, 248, 0.25); color: #cbd5e1; padding: 0.7rem 1.25rem; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; }
+        .folder-btn:hover { border-color: var(--accent); color: var(--white); }
+        .folder-btn.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #050b14; border-color: var(--accent); }
+        .rapida-column { display: flex; flex-direction: column; gap: 2rem; max-width: 840px; margin: 0 auto; }
+        .category-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.6rem; }
+        .work-card { background: var(--bg-card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-subtle); display: flex; flex-direction: column; }
+        .single-img-box { cursor: pointer; overflow: hidden; background: #050b14; }
+        .single-img-box img { width: 100%; height: 230px; object-fit: cover; display: block; transition: transform 0.3s; }
+        .single-img-box:hover img { transform: scale(1.04); }
+        .ba-images { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 10px 0; background: #07101f; position: relative; }
+        .ba-divider-arrow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; background: var(--accent); color: #050b14; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; border: 2px solid #050b14; z-index: 5; pointer-events: none; }
+        .ba-img-box { position: relative; cursor: pointer; overflow: hidden; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.25); }
+        .ba-img-box.box-before { border-color: rgba(239, 68, 68, 0.5); }
+        .ba-img-box.box-after { border-color: rgba(34, 197, 94, 0.5); }
+        .ba-img-box img, .ba-img-box video { width: 100%; height: 260px; object-fit: cover; display: block; background: #000; }
+        .ba-badge { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; color: var(--white); z-index: 2; }
+        .ba-badge.before { background: var(--danger); }
+        .ba-badge.after { background: var(--success); }
+        .work-card > video { width: 100%; height: 250px; background: #000; display: block; }
+        .work-caption { padding: 1.3rem; flex-grow: 1; }
+        .work-cat { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.3rem; }
+        .work-caption h4 { font-size: 1.1rem; margin-bottom: 0.45rem; }
+        .work-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* ZONE & SCHEDULE */
+        .zone-box { background: linear-gradient(135deg, #0f1d36, #091324); border-radius: 20px; padding: 3rem 2rem; text-align: center; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .cities-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+        .city-tag { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); padding: 0.8rem 1.5rem; border-radius: 12px; font-size: 1.02rem; font-weight: 700; }
+
+        /* APP BANNER */
+        .app-banner { background: linear-gradient(135deg, #132544, #091324); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 18px; padding: 2.2rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+        .app-info { max-width: 680px; }
+        .app-tag { display: inline-block; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); padding: 0.3rem 0.9rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.7rem; }
+        .app-info h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .app-info h3 span { color: var(--accent); }
+        .app-info p { color: #cbd5e1; font-size: 0.94rem; }
+        .btn-gplay { background: var(--white); color: #050b14; padding: 0.9rem 1.5rem; border-radius: 12px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; }
+
+        /* CONTACT + FORM + SCHEDULE GRID */
+        .booking-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: start; }
+        .form-card, .schedule-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 2.2rem; }
+        .form-card h3, .schedule-card h3 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--white); }
+        .form-group { margin-bottom: 1.1rem; text-align: left; }
+        .form-group label { display: block; font-size: 0.88rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.4rem; }
+        .form-control { width: 100%; padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.25); background: #07101f; color: var(--white); font-family: inherit; font-size: 0.95rem; }
+        .form-control:focus { outline: none; border-color: var(--accent); }
+        .privacy-check { display: flex; align-items: flex-start; gap: 10px; font-size: 0.84rem; color: var(--text-muted); margin: 1rem 0 1.4rem; }
+        .privacy-check input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+        .privacy-check a { color: var(--accent); text-decoration: underline; cursor: pointer; }
+        .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+        .schedule-list { list-style: none; margin-bottom: 1.5rem; }
+        .schedule-list li { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12); font-size: 0.95rem; }
+        .schedule-list li strong { color: var(--accent); }
+        .extra-note { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.9rem; border-radius: 10px; font-size: 0.88rem; color: #fde68a; margin-bottom: 1.5rem; }
+
+        .contact-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+        .contact-mini { background: var(--bg-card); padding: 1.5rem; border-radius: 14px; border: 1px solid var(--border-subtle); text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+
+        .floating-wa { position: fixed; bottom: 22px; right: 22px; width: 58px; height: 58px; background: var(--whatsapp); color: var(--white); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.7rem; text-decoration: none; box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45); z-index: 1500; animation: pulseWa 2.2s infinite; }
+        @keyframes pulseWa { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); } 70% { box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+
+        footer { background: #03070e; color: #94a3b8; text-align: center; padding: 2.5rem 5%; font-size: 0.88rem; border-top: 1px solid var(--border-subtle); }
+        .legal-links { margin-top: 0.8rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+        .legal-links a { color: var(--accent); text-decoration: underline; cursor: pointer; }
+
+        /* Modals (Lightbox & Legal) */
+        .modal-bg { display: none; position: fixed; z-index: 2500; inset: 0; background: rgba(5, 11, 20, 0.94); justify-content: center; align-items: center; padding: 1.5rem; }
+        .legal-modal-box { background: var(--bg-card); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 16px; max-width: 720px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 2rem; color: #e2e8f0; position: relative; text-align: left; }
+        .legal-modal-box h3 { color: var(--accent); margin-bottom: 1rem; font-size: 1.4rem; }
+        .legal-modal-box h4 { color: var(--white); margin: 1.1rem 0 0.4rem; }
+        .legal-modal-box p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 0.6rem; }
+        .modal-close { position: absolute; top: 15px; right: 22px; color: var(--white); font-size: 2rem; cursor: pointer; font-weight: bold; }
+
+        @media (max-width: 850px) {
+            nav { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .booking-layout { grid-template-columns: 1fr; }
+            .form-actions { grid-template-columns: 1fr; }
+            .ba-img-box img, .ba-img-box video { height: 190px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo"><span class="logo-bolt">⚡</span> VASYL <span>MultiService</span></a>
+        <nav>
+            <a href="#servicios">Servicios</a>
+            <a href="#trabajos">Galería</a>
+            <a href="#zona">Zona</a>
+            <a href="#contacto">Solicitud y Horario</a>
+        </nav>
+        <a href="#contacto" class="header-cta">Pedir Presupuesto</a>
+    </header>
+
+    <section class="hero">
+        <svg class="hero-lightning" viewBox="0 0 1440 500" preserveAspectRatio="none">
+            <path d="M-50 120 L180 140 L240 90 L380 160 L520 110 L680 180" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <path d="M1490 380 L1250 350 L1180 410 L1020 330 L880 390 L720 310" fill="none" stroke="#38bdf8" stroke-width="2"/>
+        </svg>
+        <div class="badge">✓ Autónomo Oficial • Emito Factura Legal</div>
+        <h1>Electricidad, Fontanería y Reformas en <span>Tarragona</span></h1>
+        <p>Soluciones integrales para tu hogar, apartamento o negocio. Desplazamiento rápido a domicilio desde Cambrils a toda la provincia de Tarragona.</p>
+        <div class="hero-buttons">
+            <a href="https://wa.me/+34613390279" target="_blank" class="btn btn-whatsapp">💬 WhatsApp Directo</a>
+            <a href="https://t.me/+34613390279" target="_blank" class="btn btn-telegram">✈️ Telegram</a>
+            <a href="#contacto" class="btn btn-accent">📝 Rellenar Solicitud</a>
+        </div>
+    </section>
+
+    <div class="trust-bar reveal">
+        <div class="trust-item"><h3>🏠 Base en Cambrils</h3><p>Cobertura rápida en Cambrils y toda la provincia de Tarragona.</p></div>
+        <div class="trust-item"><h3>📄 Factura Oficial</h3><p>Autónomo dado de alta, ideal para particulares, seguros y comunidades.</p></div>
+        <div class="trust-item"><h3>⚡ Especialista Eléctrico</h3><p>Cálculos técnicos y montajes según reglamento español REBT.</p></div>
+        <div class="trust-item"><h3>⏰ Lunes a Viernes 8–20h</h3><p>Sábados disponible como servicio extra bajo cita previa.</p></div>
+    </div>
+
+    <section id="servicios" class="section reveal">
+        <div class="section-header">
+            <h2>Mis Servicios Profesionales</h2>
+            <p>Trabajo con herramientas profesionales y materiales de primera calidad para garantizar resultados duraderos.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card featured">
+                <div class="featured-tag">Especialidad Principal</div>
+                <div class="service-icon-wrap">⚡</div>
+                <h3>Electricidad</h3>
+                <ul class="service-list">
+                    <li>Reparación de averías y cortocircuitos</li>
+                    <li>Cambio y modernización de cuadros eléctricos</li>
+                    <li>Instalación de enchufes, interruptores y puntos de luz</li>
+                    <li>Iluminación LED interior y exterior</li>
+                    <li>Instalación de ventiladores de techo y extractores</li>
+                    <li>Cálculos técnicos y montajes según normativa REBT</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap" style="background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.35);">💧</div>
+                <h3>Fontanería</h3>
+                <ul class="service-list">
+                    <li>Reparación de fugas de agua y goteos</li>
+                    <li>Cambio de grifos, sifones y llaves de paso</li>
+                    <li>Instalación y sustitución de termos eléctricos</li>
+                    <li>Mecanismos de cisternas y sanitarios</li>
+                    <li>Conexión de lavadoras y lavavajillas</li>
+                    <li>Desatascos menores en fregaderos y lavabos</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap" style="background: rgba(168,85,247,0.12); border-color: rgba(168,85,247,0.35);">🔧</div>
+                <h3>Reformas, Clima y Mantenimiento</h3>
+                <ul class="service-list">
+                    <li>Instalación y mantenimiento de aire acondicionado</li>
+                    <li>Montaje de muebles, cocinas y soportes de TV</li>
+                    <li>Cambio de cerraduras, manillas y persianas</li>
+                    <li>Sellado con silicona en baños y cocinas</li>
+                    <li>Mantenimiento integral de pisos turísticos</li>
+                    <li>Pequeñas reformas y arreglos generales</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5-FOLDER GALLERY -->
+    <section id="trabajos" class="gallery-bg reveal">
+        <div class="section">
+            <div class="section-header">
+                <h2>Galería de Trabajos Realizados</h2>
+                <p>Selecciona una carpeta para ver fotos y vídeos de Antes y Después, trabajos por especialidad o vídeos generales.</p>
+            </div>
+            <div class="folder-tabs">
+                <button class="folder-btn active" onclick="openFolder('rapida', this)">🛠️ Antes y Después (Fotos y Vídeos)</button>
+                <button class="folder-btn" onclick="openFolder('electricidad', this)">⚡ Electricidad</button>
+                <button class="folder-btn" onclick="openFolder('fontaneria', this)">💧 Fontanería</button>
+                <button class="folder-btn" onclick="openFolder('hogar', this)">🔧 Hogar y Montaje</button>
+                <button class="folder-btn" onclick="openFolder('videos', this)">🎥 Vídeos</button>
+            </div>
+
+            <!-- FOLDER 1: ANTES Y DESPUÉS -->
+            <div id="folder-rapida" class="rapida-column">
+                <div class="work-card">
+                    <div class="ba-images">
+                        <div class="ba-divider-arrow">➔</div>
+                        <div class="ba-img-box box-before" onclick="openLightbox('media/rapida/antes1.jpg', 'ANTES: Foto 1', 'Descripción de la avería antes de empezar.')">
+                            <span class="ba-badge before">ANTES</span>
+                            <img src="media/rapida/antes1.jpg" alt="Antes 1" onerror="this.src='https://placehold.co'">
+                        </div>
+                        <div class="ba-img-box box-after" onclick="openLightbox('media/rapida/despues1.jpg', 'DESPUÉS: Foto 1', 'Descripción de cómo quedó resuelto el problema.')">
+                            <span class="ba-badge after">DESPUÉS</span>
+                            <img src="media/rapida/despues1.jpg" alt="Después 1" onerror="this.src='https://placehold.co'">
+                        </div>
+                    </div>
+                    <div class="work-caption">
+                        <span class="work-cat">📸 Foto Antes y Después</span>
+                        <h4>Título de la reparación (Foto)</h4>
+                        <p class="work-desc">Descripción del problema y la solución (carpeta media/rapida/antes1.jpg y despues1.jpg).</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="ba-images">
+                        <div class="ba-divider-arrow">➔</div>
+                        <div class="ba-img-box box-before">
+                            <span class="ba-badge before">VÍDEO ANTES</span>
+                            <video controls preload="metadata"><source src="media/rapida/video_antes1.mp4" type="video/mp4"></video>
+                        </div>
+                        <div class="ba-img-box box-after">
+                            <span class="ba-badge after">VÍDEO DESPUÉS</span>
+                            <video controls preload="metadata"><source src="media/rapida/video_despues1.mp4" type="video/mp4"></video>
+                        </div>
+                    </div>
+                    <div class="work-caption">
+                        <span class="work-cat">🎥 Vídeo Antes y Después</span>
+                        <h4>Título de la reparación (Vídeo)</h4>
+                        <p class="work-desc">Descripción del vídeo antes y después (carpeta media/rapida/video_antes1.mp4 y video_despues1.mp4).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOLDER 2: ELECTRICIDAD -->
+            <div id="folder-electricidad" class="category-grid">
+                <div class="work-card">
+                    <div class="single-img-box" onclick="openLightbox('media/electricidad/foto1.jpg', 'Electricidad 1', 'Descripción del trabajo eléctrico 1.')">
+                        <img src="media/electricidad/foto1.jpg" alt="Electricidad 1" onerror="this.src='https://placehold.co'">
+                    </div>
+                    <div class="work-caption"><span class="work-cat">⚡ Electricidad</span><h4>Título trabajo eléctrico 1</h4><p class="work-desc">Descripción exacta según foto en media/electricidad/foto1.jpg.</p></div>
+                </div>
+                <div class="work-card">
+                    <div class="single-img-box" onclick="openLightbox('media/electricidad/foto2.jpg', 'Electricidad 2', 'Descripción del trabajo eléctrico 2.')">
+                        <img src="media/electricidad/foto2.jpg" alt="Electricidad 2" onerror="this.src='https://placehold.co'">
+                    </div>
+                    <div class="work-caption"><span class="work-cat">⚡ Electricidad</span><h4>Título trabajo eléctrico 2</h4><p class="work-desc">Descripción exacta según foto en media/electricidad/foto2.jpg.</p></div>
+                </div>
+            </div>
+
+            <!-- FOLDER 3: FONTANERÍA -->
+            <div id="folder-fontaneria" class="category-grid">
+                <div class="work-card">
+                    <div class="single-img-box" onclick="openLightbox('media/fontaneria/foto1.jpg', 'Fontanería 1', 'Descripción del trabajo de fontanería 1.')">
+                        <img src="media/fontaneria/foto1.jpg" alt="Fontanería 1" onerror="this.src='https://placehold.co'">
+                    </div>
+                    <div class="work-caption"><span class="work-cat">💧 Fontanería</span><h4>Título trabajo fontanería 1</h4><p class="work-desc">Descripción exacta según foto en media/fontaneria/foto1.jpg.</p></div>
+                </div>
+                <div class="work-card">
+                    <div class="single-img-box" onclick="openLightbox('media/fontaneria/foto2.jpg', 'Fontanería 2', 'Descripción del trabajo de fontanería 2.')">
+                        <img src="media/fontaneria/foto2.jpg" alt="Fontanería 2" onerror="this.src='https://placehold.co'">
+                    </div>
+                    <div class="work-caption"><span class="work-cat">💧 Fontanería</span><h4>Título trabajo fontanería 2</h4><p class="work-desc">Descripción exacta según foto en media/fontaneria/foto2.jpg.</p></div>
+                </div>
+            </div>
+
+            <!-- FOLDER 4: HOGAR -->
+            <div id="folder-hogar" class="category-grid">
+                <div class="work-card">
+                    <div class="single-img-box" onclick="openLightbox('media/hogar/foto1.jpg', 'Hogar 1', 'Descripción del trabajo de hogar 1.')">
+                        <img src="media/hogar/foto1.jpg" alt="Hogar 1" onerror="this.src='https://placehold.co'">
+                    </div>
+                    <div class="work-caption"><span class="work-cat">🔧 Hogar y Montaje</span><h4>Título trabajo hogar 1</h4><p class="work-desc">Descripción exacta según foto en media/hogar/foto1.jpg.</p></div>
+                </div>
+                <div class="work-card">
+                    <div class="single-img-box" onclick="openLightbox('media/hogar/foto2.jpg', 'Hogar 2', 'Descripción del trabajo de hogar 2.')">
+                        <img src="media/hogar/foto2.jpg" alt="Hogar 2" onerror="this.src='https://placehold.co'">
+                    </div>
+                    <div class="work-caption"><span class="work-cat">🔧 Hogar y Montaje</span><h4>Título trabajo hogar 2</h4><p class="work-desc">Descripción exacta según foto en media/hogar/foto2.jpg.</p></div>
+                </div>
+            </div>
+
+            <!-- FOLDER 5: VÍDEOS -->
+            <div id="folder-videos" class="category-grid">
+                <div class="work-card">
+                    <video controls preload="metadata"><source src="media/videos/video1.mp4" type="video/mp4"></video>
+                    <div class="work-caption"><span class="work-cat">🎥 Vídeo • Trabajo 1</span><h4>Título del vídeo 1</h4><p class="work-desc">Descripción breve del vídeo (media/videos/video1.mp4).</p></div>
+                </div>
+                <div class="work-card">
+                    <video controls preload="metadata"><source src="media/videos/video2.mp4" type="video/mp4"></video>
+                    <div class="work-caption"><span class="work-cat">🎥 Vídeo • Trabajo 2</span><h4>Título del vídeo 2</h4><p class="work-desc">Descripción breve del vídeo (media/videos/video2.mp4).</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="zona" class="section reveal">
+        <div class="zone-box">
+            <h2>Área de Servicio</h2>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Desplazamiento rápido a domicilio con herramienta completa para presupuestar y resolver tu avería.</p>
+            <div class="cities-tags">
+                <span class="city-tag">🏠 Cambrils (Base / Hogar)</span>
+                <span class="city-tag">📍 Toda la provincia de Tarragona</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal" style="padding-top: 0; padding-bottom: 2rem;">
+        <div class="app-banner">
+            <div class="app-info">
+                <span class="app-tag">⚡ Innovación Técnica • Proyecto Propio</span>
+                <h3>Creador de <span>ElectroPro España</span></h3>
+                <p>Herramienta técnica especializada para electricistas basada en el Reglamento Electrotécnico para Baja Tensión (REBT), con calculadoras de sección de cable, intensidades y simulador técnico.</p>
+            </div>
+            <a href="https://google.com" target="_blank" class="btn-gplay">
+                <span style="font-size: 1.6rem;">▶️</span>
+                <div><div style="font-size:0.7rem; color:#475569;">DISPONIBLE PRÓXIMAMENTE EN</div><div style="font-size:1.05rem; font-weight:800;">Google Play</div></div>
+            </a>
+        </div>
+    </section>
+
+    <!-- APPLICATION FORM + SCHEDULE + DIRECT CONTACTS -->
+    <section id="contacto" class="section reveal" style="padding-top: 2rem;">
+        <div class="section-header">
+            <h2>Solicitar Presupuesto o Cita</h2>
+            <p>Rellena el formulario para enviarme tu solicitud por Email o directamente a mi Telegram, o contáctame por WhatsApp.</p>
+        </div>
+
+        <div class="booking-layout">
+            <!-- FORMULARIO DE SOLICITUD -->
+            <div class="form-card">
+                <h3>📝 Formulario de Solicitud</h3>
+                <form id="serviceForm" action="https://formsubmit.co/vasyl30p@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="Nueva solicitud desde Vasyl MultiService">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <div class="form-group">
+                        <label for="clientName">Tu Nombre *</label>
+                        <input type="text" id="clientName" name="Nombre" class="form-control" placeholder="Ej. Carlos García" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientPhone">Teléfono / WhatsApp *</label>
+                        <input type="tel" id="clientPhone" name="Teléfono" class="form-control" placeholder="Ej. 600 123 456" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientCity">Localidad (Cambrils / Tarragona) *</label>
+                        <input type="text" id="clientCity" name="Localidad" class="form-control" placeholder="Ej. Cambrils, Salou, Reus, Tarragona..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientDesc">¿Qué necesitas reparar o instalar? *</label>
+                        <textarea id="clientDesc" name="Descripción" rows="3" class="form-control" placeholder="Describe brevemente la avería o instalación..." required></textarea>
+                    </div>
+
+                    <div class="privacy-check">
+                        <input type="checkbox" id="privacyAccept" required>
+                        <label for="privacyAccept">He leído y acepto la <a onclick="openLegal('privacidad')">Política de Privacidad</a> y el <a onclick="openLegal('aviso')">Aviso Legal</a>. *</label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-accent">📧 Enviar por Email</button>
+                        <button type="button" onclick="sendToTelegram()" class="btn btn-telegram">✈️ Enviar a Telegram</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- HORARIO DE TRABAJO -->
+            <div class="schedule-card">
+                <h3>⏰ Horario de Atención</h3>
+                <ul class="schedule-list">
+                    <li><span>Lunes a Viernes</span> <strong>08:00 – 20:00</strong></li>
+                    <li><span>Sábados</span> <strong>Extra (bajo acuerdo)</strong></li>
+                    <li><span>Domingos</span> <span>Cerrado</span></li>
+                </ul>
+                <div class="extra-note">
+                    ⚡ <strong>Servicio Extra en Sábado:</strong> Disponible para urgencias o trabajos programados previo acuerdo telefónico o por WhatsApp.
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">📍 <strong>Base:</strong> Cambrils, Tarragona<br>📧 <strong>Email:</strong> vasyl30p@gmail.com<br>📞 <strong>Teléfono:</strong> +34 613 390 279</p>
+                <a href="https://wa.me/+34613390279" target="_blank" class="btn btn-whatsapp" style="width: 100%;">💬 Consultar por WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="contact-mini-grid">
+            <div class="contact-mini">
+                <div><h4>💬 WhatsApp Rápido</h4><p style="font-size:0.88rem; color:var(--text-muted);">Envía foto de la avería al instante.</p></div>
+                <a href="https://wa.me/+34613390279" target="_blank" class="btn btn-whatsapp">Abrir WhatsApp</a>
+            </div>
+            <div class="contact-mini">
+                <div><h4>✈️ Telegram Directo</h4><p style="font-size:0.88rem; color:var(--text-muted);">Escríbeme o llámame por Telegram.</p></div>
+                <a href="https://t.me/+34613390279" target="_blank" class="btn btn-telegram">Abrir Telegram</a>
+            </div>
+            <div class="contact-mini">
+                <div><h4>📞 Llamada Telefónica</h4><p style="font-size:0.88rem; color:var(--text-muted);">Atención directa Lunes a Viernes 8–20h.</p></div>
+                <a href="tel:+34613390279" class="btn btn-call">+34 613 390 279</a>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/+34613390279" target="_blank" class="floating-wa" title="WhatsApp">💬</a>
+
+    <footer>
+        <p><strong>VASYL MultiService</strong> — Electricidad, Fontanería, Aire Acondicionado y Reformas en Cambrils y Tarragona.</p>
+        <p style="margin-top: 0.4rem;">Tel: +34 613 390 279 • Email: vasyl30p@gmail.com • Autónomo Oficial • © 2026</p>
+        <div class="legal-links">
+            <a onclick="openLegal('aviso')">Aviso Legal</a>
+            <a onclick="openLegal('privacidad')">Política de Privacidad (RGPD)</a>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="modal-bg" id="lightbox" onclick="this.style.display='none'" style="flex-direction: column;">
+        <span class="modal-close">&times;</span>
+        <img id="lightboxImg" src="" style="max-width:90%; max-height:75vh; border-radius:10px; border:1px solid var(--accent);">
+        <div id="lightboxTitle" style="color:var(--accent); margin-top:1rem; font-weight:700; font-size:1.15rem;"></div>
+        <div id="lightboxCaption" style="color:#e2e8f0; margin-top:0.3rem; font-size:0.95rem;"></div>
+    </div>
+
+    <!-- Legal Modal (Aviso Legal & Política de Privacidad) -->
+    <div class="modal-bg" id="legalModal" onclick="if(event.target===this) this.style.display='none'">
+        <div class="legal-modal-box">
+            <span class="modal-close" onclick="document.getElementById('legalModal').style.display='none'">&times;</span>
+            <div id="legalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        function openFolder(folderName, btn) {
+            document.querySelectorAll('.folder-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            ['rapida', 'electricidad', 'fontaneria', 'hogar', 'videos'].forEach(f => {
+                document.getElementById('folder-' + f).style.display = 'none';
+            });
+            document.getElementById('folder-' + folderName).style.display = (folderName === 'rapida') ? 'flex' : 'grid';
+        }
+
+        function openLightbox(src, title, desc) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxTitle').textContent = title;
+            document.getElementById('lightboxCaption').textContent = desc || '';
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function sendToTelegram() {
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const city = document.getElementById('clientCity').value.trim();
+            const desc = document.getElementById('clientDesc').value.trim();
+            const accepted = document.getElementById('privacyAccept').checked;
+
+            if (!name || !phone || !desc) {
+                alert('Por favor, rellena tu nombre, teléfono y descripción del trabajo.');
+                return;
+            }
+            if (!accepted) {
+                alert('Por favor, marca la casilla de aceptación de la Política de Privacidad.');
+                return;
+            }
+            const text = `Hola Vasyl, nueva solicitud desde la web:\n• Nombre: ${name}\n• Teléfono: ${phone}\n• Localidad: ${city || 'No indicada'}\n• Trabajo: ${desc}`;
+            window.open(`https://t.me/+34613390279?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function openLegal(type) {
+            const content = document.getElementById('legalContent');
+            if (type === 'aviso') {
+                content.innerHTML = `
+                    <h3>Aviso Legal</h3>
+                    <p>En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se informa:</p>
+                    <h4>1. Datos Identificativos del Titular</h4>
+                    <p><strong>Titular / Nombre Comercial:</strong> Vasyl (Vasyl MultiService)<br>
+                    <strong>Actividad:</strong> Servicios de electricidad, fontanería, climatización y mantenimiento del hogar (Autónomo)<br>
+                    <strong>Domicilio / Base de operaciones:</strong> Cambrils, Provincia de Tarragona, España<br>
+                    <strong>Teléfono de contacto:</strong> +34 613 390 279<br>
+                    <strong>Correo electrónico:</strong> vasyl30p@gmail.com</p>
+                    <h4>2. Propiedad Intelectual</h4>
+                    <p>Todos los contenidos, textos, fotografías y vídeos publicados en este sitio web son propiedad de Vasyl MultiService y queda prohibida su reproducción sin autorización previa.</p>
+                `;
+            } else {
+                content.innerHTML = `
+                    <h3>Política de Privacidad (RGPD / LOPDGDD)</h3>
+                    <p>De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), te informamos sobre el tratamiento de tus datos personales:</p>
+                    <h4>1. Responsable del Tratamiento</h4>
+                    <p><strong>Responsable:</strong> Vasyl (Vasyl MultiService) • <strong>Email:</strong> vasyl30p@gmail.com • <strong>Tel:</strong> +34 613 390 279.</p>
+                    <h4>2. Finalidad del Tratamiento</h4>
+                    <p>Los datos facilitados a través del formulario de solicitud, WhatsApp, Telegram o llamada telefónica (nombre, teléfono, localidad y descripción de la avería) se utilizan exclusivamente para atender tu consulta, elaborar presupuestos y prestar el servicio técnico solicitado.</p>
+                    <h4>3. Legitimación y Conservación</h4>
+                    <p>La base legal es tu consentimiento expreso al marcar la casilla de aceptación o contactarnos directamente. Tus datos no se cederán a terceros salvo obligación legal y se conservarán únicamente durante el tiempo necesario para gestionar el servicio y las obligaciones fiscales.</p>
+                    <h4>4. Derechos del Usuario</h4>
+                    <p>Puedes ejercer tus derechos de acceso, rectificación, supresión y oposición enviando un correo electrónico a <strong>vasyl30p@gmail.com</strong>.</p>
+                `;
+            }
+            document.getElementById('legalModal').style.display = 'flex';
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
