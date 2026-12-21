@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vídeos | Vasyl MultiService</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root { --bg-dark: #050b14; --bg-card: #0f1d36; --accent: #f59e0b; --text-main: #f1f5f9; --text-muted: #94a3b8; --border-subtle: rgba(148, 163, 184, 0.16); --white: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-main); line-height: 1.6; background-color: var(--bg-dark); background-image: linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px); background-size: 36px 36px; }
+        header { background-color: rgba(5, 11, 20, 0.92); backdrop-filter: blur(12px); padding: 1rem 5%; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(245, 158, 11, 0.25); }
+        .logo { font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--white); }
+        .logo span { color: var(--accent); }
+        .btn-back { background: var(--bg-card); color: var(--accent); border: 1px solid var(--accent); padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: 0.2s; }
+        .btn-back:hover { background: var(--accent); color: #050b14; }
+        .section { padding: 3.5rem 5%; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 2.5rem; }
+        .section-header h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .section-header p { color: var(--text-muted); }
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.5rem; }
+        .video-item { background: var(--bg-card); border-radius: 14px; overflow: hidden; border: 1px solid var(--border-subtle); }
+        .video-item video { width: 100%; height: 260px; background: #000; display: block; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">⚡ VASYL <span>MultiService</span></a>
+        <a href="index.html#trabajos" class="btn-back">← Volver a carpetas</a>
+    </header>
+    <section class="section">
+        <div class="section-header">
+            <h1>🎥 Vídeos de Trabajos</h1>
+            <p>Demostraciones en vídeo de instalaciones y reparaciones terminadas.</p>
+        </div>
+        <div id="autoVideos" class="category-grid"></div>
+    </section>
+    <script>
+        const folderPath = 'media/videos/';
+        const maxVideos = 30;
+        const gallery = document.getElementById('autoVideos');
+
+        for (let i = 1; i <= maxVideos; i++) {
+            const src = `${folderPath}video${i}.mp4`;
+            const video = document.createElement('video');
+            video.controls = true;
+            video.preload = 'metadata';
+            video.src = src;
+
+            video.onloadedmetadata = function() {
+                const div = document.createElement('div');
+                div.className = 'video-item';
+                div.style.order = i;
+                div.appendChild(video);
+                gallery.appendChild(div);
+            };
+        }
+    </script>
+</body>
+</html>
