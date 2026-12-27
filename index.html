@@ -75,10 +75,15 @@
         nav a:hover { color: var(--accent); }
         .header-cta { background: linear-gradient(135deg, #f59e0b, #d97706); color: #050b14; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 0.9rem; }
 
-        .nav-faenapro { color: #050b14 !important; background: linear-gradient(135deg, #f59e0b, #d97706); padding: 0.35rem 0.85rem; border-radius: 50px; font-weight: 800 !important; box-shadow: 0 0 14px rgba(245,158,11,.45); }
+        .nav-faenapro { position: relative; overflow: hidden; color: #ffffff !important; background: linear-gradient(135deg, #0284c7, #38bdf8); padding: 0.35rem 0.85rem; border-radius: 50px; font-weight: 800 !important; box-shadow: 0 0 14px rgba(56,189,248,.55); animation: faenaPulse 2.2s ease-in-out infinite; transition: transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+        .nav-faenapro::after { content: ''; position: absolute; top: 0; left: -80%; width: 55%; height: 100%; background: linear-gradient(105deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: faenaShine 3.2s ease-in-out infinite; }
+        .nav-faenapro:hover { transform: translateY(-2px) scale(1.06); filter: brightness(1.12); box-shadow: 0 6px 22px rgba(56,189,248,.75); }
+        @keyframes faenaPulse { 0%,100% { box-shadow: 0 0 10px rgba(56,189,248,.45); } 50% { box-shadow: 0 0 24px rgba(56,189,248,.9); } }
+        @keyframes faenaShine { 0% { left: -80%; } 55%,100% { left: 130%; } }
+        @media (prefers-reduced-motion: reduce) { .nav-faenapro, .nav-faenapro::after, .header-faena { animation: none !important; } }
         .header-faena { display: none; }
         @media (max-width: 850px) {
-            .header-faena { display: inline-block; color: #050b14; background: linear-gradient(135deg, #f59e0b, #d97706); padding: 0.45rem 0.8rem; border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 0.85rem; box-shadow: 0 0 14px rgba(245,158,11,.45); white-space: nowrap; }
+            .header-faena { display: inline-block; color: #ffffff; background: linear-gradient(135deg, #0284c7, #38bdf8); padding: 0.45rem 0.8rem; border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 0.85rem; box-shadow: 0 0 16px rgba(56,189,248,.65); white-space: nowrap; animation: faenaPulse 2.2s ease-in-out infinite; }
             .header-cta { display: none; }
         }
 
