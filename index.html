@@ -75,6 +75,13 @@
         nav a:hover { color: var(--accent); }
         .header-cta { background: linear-gradient(135deg, #f59e0b, #d97706); color: #050b14; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 0.9rem; }
 
+        .nav-faenapro { color: #050b14 !important; background: linear-gradient(135deg, #f59e0b, #d97706); padding: 0.35rem 0.85rem; border-radius: 50px; font-weight: 800 !important; box-shadow: 0 0 14px rgba(245,158,11,.45); }
+        .header-faena { display: none; }
+        @media (max-width: 850px) {
+            .header-faena { display: inline-block; color: #050b14; background: linear-gradient(135deg, #f59e0b, #d97706); padding: 0.45rem 0.8rem; border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 0.85rem; box-shadow: 0 0 14px rgba(245,158,11,.45); white-space: nowrap; }
+            .header-cta { display: none; }
+        }
+
         /* HERO */
         .hero {
             background: radial-gradient(circle at center, rgba(15, 37, 74, 0.82) 0%, rgba(5, 11, 20, 0.92) 100%);
@@ -258,8 +265,9 @@
             <a href="#opiniones">Opiniones</a>
             <a href="#zona">Zona</a>
             <a href="#contacto">Solicitud y Horario</a>
-            <a href="faenapro.html">FaenaPro</a>
+            <a href="faenapro.html" class="nav-faenapro">⚡ FaenaPro</a>
         </nav>
+        <a href="faenapro.html" class="header-faena">⚡ FaenaPro</a>
         <a href="#contacto" class="header-cta">Pedir Presupuesto</a>
     </header>
 
