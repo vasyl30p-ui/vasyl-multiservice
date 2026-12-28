@@ -1042,6 +1042,10 @@
                 <label>Tu Opinión *</label>
                 <textarea id="revText" rows="3" class="form-control" placeholder="¿Qué tal fue el servicio?"></textarea>
             </div>
+            <div class="privacy-check">
+                <input type="checkbox" id="reviewPublishConsent" required>
+                <label for="reviewPublishConsent">Autorizo expresamente publicar mi opinión en esta web junto a mi nombre (o inicial) y localidad, y he leído la <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>. Puedo retirar esta autorización escribiendo al correo de contacto.</label>
+            </div>
             <button type="button" onclick="submitReview()" class="btn btn-whatsapp" style="width: 100%;">💬 Enviar opinión por WhatsApp</button>
         </div>
     </div>
@@ -1095,6 +1099,10 @@
                 alert('Por favor, rellena tu nombre, localidad y opinión.');
                 return;
             }
+            if (!document.getElementById('reviewPublishConsent').checked) {
+                alert('Por favor, marca la casilla para autorizar la publicación de tu opinión.');
+                return;
+            }
 
             const grid = document.getElementById('reviewsGrid');
             const newCard = document.createElement('div');
@@ -1111,7 +1119,7 @@
             grid.prepend(newCard);
             closeReviewModal();
 
-            const msg = `Hola Vasyl, te dejo mi opinión para la web:\n• Nombre: ${name} (${city})\n• Servicio: ${service}\n• Opinión: "${text}"`;
+            const msg = `Hola Vasyl, te dejo mi opinión para la web:\n• Nombre: ${name} (${city})\n• Servicio: ${service}\n• Opinión: "${text}"\n• Autorizo expresamente publicar esta opinión con mi nombre (o inicial) y localidad en la web.`;
             window.open(WA_BASE + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         }
 
