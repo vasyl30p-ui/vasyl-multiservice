@@ -343,7 +343,25 @@
             .mobile-cta .cta-wa { background: var(--whatsapp); border-color: transparent; }
             .mobile-cta .cta-quote { background: linear-gradient(135deg, #f59e0b, #d97706); color: #050b14; border-color: transparent; }
         }
-        @media (max-width: 520px) { .process-grid { grid-template-columns: 1fr; } }
+        .pro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
+        .pro-card { background: rgba(15, 29, 54, 0.88); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1rem 0.95rem; }
+        .pro-card:hover { border-color: rgba(56, 189, 248, 0.5); }
+        .pro-card .pro-icon { font-size: 1.55rem; line-height: 1; margin-bottom: 0.55rem; }
+        .pro-card h3 { font-size: 1.02rem; margin-bottom: 0.4rem; }
+        .pro-card p { color: var(--text-muted); font-size: 0.9rem; }
+        .info-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0.8rem; align-items: stretch; }
+        .info-card { background: rgba(15, 29, 54, 0.88); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.05rem 1.1rem; }
+        .info-card h3 { font-size: 1.08rem; margin-bottom: 0.65rem; }
+        .info-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 0.55rem; }
+        .check-list { list-style: none; display: grid; gap: 0.5rem; }
+        .check-list li { color: #cbd5e1; font-size: 0.93rem; padding-left: 1.55rem; position: relative; }
+        .check-list li::before { content: '✓'; position: absolute; left: 0; color: #22c55e; font-weight: 900; }
+        .pay-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0; }
+        .pay-tag { padding: 0.45rem 0.85rem; border-radius: 50px; font-size: 0.88rem; font-weight: 700; color: var(--white); background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); }
+        .lang-strip { margin-top: 0.8rem; text-align: center; background: linear-gradient(135deg, rgba(245,158,11,.16), rgba(56,189,248,.14)); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 14px; padding: 0.85rem 1rem; color: #e2e8f0; font-size: 0.95rem; }
+        .lang-strip strong { color: var(--white); }
+        @media (max-width: 900px) { .pro-grid { grid-template-columns: repeat(2, 1fr); } .info-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 520px) { .process-grid { grid-template-columns: 1fr; } .pro-grid { grid-template-columns: 1fr; } }
     </style>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Vasyl MultiService", "url": "https://vasylmultiservice.com/", "telephone": "+34613390279", "email": "vasyl30p@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Cambrils", "addressRegion": "Tarragona", "addressCountry": "ES"}, "areaServed": "Provincia de Tarragona", "openingHours": "Mo-Fr 08:00-20:00", "priceRange": "€€"}</script>
 </head>
@@ -514,6 +532,20 @@
         </div>
     </section>
 
+    <!-- PARA QUIÉN TRABAJO -->
+    <section id="para-quien" class="section reveal">
+        <div class="section-header">
+            <h2>Para quién trabajo</h2>
+            <p>El mismo trato claro y factura con IVA, sea una avería pequeña o el mantenimiento de varios pisos.</p>
+        </div>
+        <div class="pro-grid">
+            <article class="pro-card"><div class="pro-icon">🏠</div><h3>Particulares</h3><p>Averías, cuadros eléctricos, iluminación, fugas, termos y arreglos en tu vivienda, con presupuesto antes de empezar.</p></article>
+            <article class="pro-card"><div class="pro-icon">🏢</div><h3>Comunidades de vecinos</h3><p>Mantenimiento de zonas comunes, iluminación, porteros, bombas y pequeñas reparaciones, con factura para la comunidad.</p></article>
+            <article class="pro-card"><div class="pro-icon">🛡️</div><h3>Seguros y gestorías</h3><p>Trabajos documentados con factura con IVA, fotos del antes y el después si las necesitas para el expediente.</p></article>
+            <article class="pro-card"><div class="pro-icon">🏖️</div><h3>Pisos turísticos y segundas residencias</h3><p>Revisión y puesta a punto entre huéspedes o antes de tu llegada: luz, agua, clima y arreglos rápidos.</p></article>
+        </div>
+    </section>
+
     <!-- 5. GALERÍA DE 5 CARPETAS -->
     <section id="trabajos" class="gallery-bg reveal">
         <div class="section">
@@ -667,6 +699,34 @@
         </div>
     </section>
 
+
+    <!-- PRESUPUESTO RÁPIDO, PAGO E IDIOMAS -->
+    <section id="presupuesto-rapido" class="section reveal">
+        <div class="section-header">
+            <h2>Presupuesto rápido, pago y factura</h2>
+            <p>Con estos datos te respondo antes y con un precio más ajustado, sin visitas innecesarias.</p>
+        </div>
+        <div class="info-grid">
+            <article class="info-card">
+                <h3>📩 Qué enviarme para un presupuesto rápido</h3>
+                <ul class="check-list">
+                    <li><strong>Foto o vídeo corto</strong> de la avería, del cuadro eléctrico, de la fuga o de la zona a reformar.</li>
+                    <li><strong>Localidad</strong> donde está la vivienda o el local.</li>
+                    <li><strong>Qué pasa exactamente:</strong> qué dejó de funcionar, desde cuándo y si hay agua, chispas u olor a quemado.</li>
+                    <li><strong>Cuándo te viene bien</strong> la visita, dentro del horario de lunes a viernes de 08:00 a 20:00.</li>
+                </ul>
+                <p style="margin-top:0.7rem;">Con eso te doy una primera valoración y, si el trabajo lo permite, el presupuesto cerrado antes de desplazarme.</p>
+            </article>
+            <article class="info-card">
+                <h3>💳 Pago y factura, sin sorpresas</h3>
+                <p>El método de pago se acuerda contigo <strong>antes de empezar</strong>, junto con el presupuesto:</p>
+                <div class="pay-tags"><span class="pay-tag">Bizum</span><span class="pay-tag">Transferencia</span><span class="pay-tag">Efectivo</span></div>
+                <p>Entrego <strong>factura con IVA</strong> como profesional autónomo, válida para seguros, comunidades y gestoría.</p>
+                <p>Si el trabajo necesita materiales o es de importe alto, el anticipo solo se pide si queda acordado por escrito en el presupuesto; el resto se paga al terminar y comprobar que todo funciona.</p>
+            </article>
+        </div>
+        <div class="lang-strip">🗣️ <strong>Atención en español y ucraniano.</strong> Escríbeme en el idioma que te resulte más cómodo; la factura y los documentos se entregan en español.</div>
+    </section>
 
     <!-- PREGUNTAS FRECUENTES -->
     <section id="faq" class="section reveal">
