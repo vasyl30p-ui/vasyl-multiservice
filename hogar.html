@@ -4,7 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hogar y Montaje | Vasyl MultiService</title>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <meta name="description" content="Mantenimiento, montaje y pequeñas reformas en Cambrils y la provincia de Tarragona.">
+    <link rel="canonical" href="https://vasylmultiservice.com/hogar.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vasyl MultiService">
+    <meta property="og:title" content="Hogar y Montaje | Vasyl MultiService">
+    <meta property="og:description" content="Mantenimiento, montaje y pequeñas reformas en Cambrils y la provincia de Tarragona.">
+    <meta property="og:url" content="https://vasylmultiservice.com/hogar.html">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Hogar y Montaje | Vasyl MultiService">
+    <meta name="twitter:description" content="Mantenimiento, montaje y pequeñas reformas en Cambrils y la provincia de Tarragona.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root { --bg-dark: #050b14; --bg-card: #0f1d36; --accent: #f59e0b; --text-main: #f1f5f9; --text-muted: #94a3b8; --border-subtle: rgba(148, 163, 184, 0.16); --white: #ffffff; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -45,35 +58,27 @@
         <img id="lb-img" src="" alt="">
     </div>
     <script>
-        const folderPath = 'media/hogar/';
-        const maxPhotos = 50;
-        const extensions = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+        const PHOTOS = [];
         const gallery = document.getElementById('autoGallery');
-
-        for (let i = 1; i <= maxPhotos; i++) {
-            tryLoadPhoto(i, 0);
+        if (!PHOTOS.length) {
+            const p = document.createElement('p');
+            p.textContent = "Pronto añadiremos fotos de mantenimiento y montaje.";
+            p.style.color = 'var(--text-muted)';
+            gallery.appendChild(p);
         }
-
-        function tryLoadPhoto(index, extIndex) {
-            if (extIndex >= extensions.length) return;
-            const src = `${folderPath}foto${index}.${extensions[extIndex]}`;
-            const img = new Image();
-            img.src = src;
-            img.onload = function() {
-                const div = document.createElement('div');
-                div.className = 'photo-item';
-                div.style.order = index;
-                div.onclick = () => {
-                    document.getElementById('lb-img').src = src;
-                    document.getElementById('lightboxModal').style.display = 'flex';
-                };
-                div.appendChild(img);
-                gallery.appendChild(div);
+        PHOTOS.forEach((src, i) => {
+            const div = document.createElement('div');
+            div.className = 'photo-item';
+            const img = document.createElement('img');
+            img.src = src; img.alt = "Trabajo de mantenimiento" + ' ' + (i + 1); img.loading = 'lazy';
+            div.appendChild(img);
+            div.onclick = () => {
+                document.getElementById('lb-img').src = src;
+                document.getElementById('lb-img').alt = img.alt;
+                document.getElementById('lightboxModal').style.display = 'flex';
             };
-            img.onerror = function() {
-                tryLoadPhoto(index, extIndex + 1);
-            };
-        }
+            gallery.appendChild(div);
+        });
     </script>
 </body>
 </html>

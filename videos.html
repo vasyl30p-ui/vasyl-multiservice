@@ -4,7 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vídeos | Vasyl MultiService</title>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <meta name="description" content="Vídeos de trabajos de electricidad, fontanería y mantenimiento en Tarragona.">
+    <link rel="canonical" href="https://vasylmultiservice.com/videos.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vasyl MultiService">
+    <meta property="og:title" content="Vídeos | Vasyl MultiService">
+    <meta property="og:description" content="Vídeos de trabajos de electricidad, fontanería y mantenimiento en Tarragona.">
+    <meta property="og:url" content="https://vasylmultiservice.com/videos.html">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Vídeos | Vasyl MultiService">
+    <meta name="twitter:description" content="Vídeos de trabajos de electricidad, fontanería y mantenimiento en Tarragona.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root { --bg-dark: #050b14; --bg-card: #0f1d36; --accent: #f59e0b; --text-main: #f1f5f9; --text-muted: #94a3b8; --border-subtle: rgba(148, 163, 184, 0.16); --white: #ffffff; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -36,24 +49,13 @@
         <div id="autoVideos" class="category-grid"></div>
     </section>
     <script>
-        const folderPath = 'media/videos/';
-        const maxVideos = 30;
-        const gallery = document.getElementById('autoVideos');
-
-        for (let i = 1; i <= maxVideos; i++) {
-            const src = `${folderPath}video${i}.mp4`;
-            const video = document.createElement('video');
-            video.controls = true;
-            video.preload = 'metadata';
-            video.src = src;
-
-            video.onloadedmetadata = function() {
-                const div = document.createElement('div');
-                div.className = 'video-item';
-                div.style.order = i;
-                div.appendChild(video);
-                gallery.appendChild(div);
-            };
+        const ITEMS = [];
+        const container = document.getElementById('autoVideos');
+        if (!ITEMS.length) {
+            const p = document.createElement('p');
+            p.textContent = "Pronto añadiremos vídeos de trabajos.";
+            p.style.color = 'var(--text-muted)';
+            container.appendChild(p);
         }
     </script>
 </body>

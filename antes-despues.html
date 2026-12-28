@@ -4,7 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Antes y Después | Vasyl MultiService</title>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <meta name="description" content="Comparativas antes y después de reparaciones en Cambrils y la provincia de Tarragona.">
+    <link rel="canonical" href="https://vasylmultiservice.com/antes-despues.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vasyl MultiService">
+    <meta property="og:title" content="Antes y Después | Vasyl MultiService">
+    <meta property="og:description" content="Comparativas antes y después de reparaciones en Cambrils y la provincia de Tarragona.">
+    <meta property="og:url" content="https://vasylmultiservice.com/antes-despues.html">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Antes y Después | Vasyl MultiService">
+    <meta name="twitter:description" content="Comparativas antes y después de reparaciones en Cambrils y la provincia de Tarragona.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root { --bg-dark: #050b14; --bg-card: #0f1d36; --accent: #f59e0b; --danger: #ef4444; --success: #16a34a; --text-main: #f1f5f9; --text-muted: #94a3b8; --border-subtle: rgba(148, 163, 184, 0.16); --white: #ffffff; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -65,52 +78,13 @@
     </div>
 
     <script>
-        const folderPath = 'media/rapida/';
-        const maxPairs = 30;
-        const extensions = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+        const ITEMS = [];
         const container = document.getElementById('autoBeforeAfter');
-
-        for (let i = 1; i <= maxPairs; i++) {
-            tryLoadPair(i, 0);
-        }
-
-        function tryLoadPair(index, extIndex) {
-            if (extIndex >= extensions.length) return;
-            const ext = extensions[extIndex];
-            const beforeSrc = `${folderPath}antes${index}.${ext}`;
-            const afterSrc = `${folderPath}despues${index}.${ext}`;
-
-            const imgBefore = new Image();
-            imgBefore.src = beforeSrc;
-
-            imgBefore.onload = function() {
-                const card = document.createElement('div');
-                card.className = 'work-card';
-                card.style.order = index;
-                card.innerHTML = `
-                    <div class="ba-images">
-                        <div class="ba-divider-arrow">➔</div>
-                        <div class="ba-img-box box-before" onclick="openLightbox('${beforeSrc}')">
-                            <span class="ba-badge before">ANTES</span>
-                            <img src="${beforeSrc}" alt="Antes ${index}">
-                        </div>
-                        <div class="ba-img-box box-after" onclick="openLightbox('${afterSrc}')">
-                            <span class="ba-badge after">DESPUÉS</span>
-                            <img src="${afterSrc}" alt="Después ${index}">
-                        </div>
-                    </div>
-                `;
-                container.appendChild(card);
-            };
-
-            imgBefore.onerror = function() {
-                tryLoadPair(index, extIndex + 1);
-            };
-        }
-
-        function openLightbox(src) {
-            document.getElementById('lb-img').src = src;
-            document.getElementById('lightboxModal').style.display = 'flex';
+        if (!ITEMS.length) {
+            const p = document.createElement('p');
+            p.textContent = "Pronto añadiremos comparativas antes y después.";
+            p.style.color = 'var(--text-muted)';
+            container.appendChild(p);
         }
     </script>
 </body>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vasylmultiservice.com/sitemap.xml
