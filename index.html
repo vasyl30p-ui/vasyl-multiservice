@@ -151,13 +151,13 @@
         .service-list li::before { content: "✓"; color: var(--accent); font-weight: 800; }
 
         /* FLIP SERVICE CARDS */
-        .flip-card { padding: 0; background: transparent; border: none; backdrop-filter: none; perspective: 1200px; cursor: pointer; min-height: 492px; }
+        .flip-card { padding: 0; background: transparent; border: none; backdrop-filter: none; perspective: 1200px; cursor: pointer; height: 100%; min-height: 520px; }
         .flip-card.featured { border: none; box-shadow: none; }
         .flip-card:hover { transform: translateY(-5px); }
         .flip-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 18px; }
-        .flip-inner { position: relative; width: 100%; height: 100%; min-height: 492px; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(.2,.7,.3,1); }
+        .flip-inner { position: relative; width: 100%; height: 100%; min-height: 520px; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(.2,.7,.3,1); }
         .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-        .flip-face { position: absolute; inset: 0; padding: 1.4rem; border-radius: 18px; background: rgba(15, 29, 54, 0.94); border: 1px solid var(--border-subtle); backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow-y: auto; display: flex; flex-direction: column; }
+        .flip-face { position: absolute; inset: 0; padding: 1.4rem; border-radius: 18px; background: rgba(15, 29, 54, 0.94); border: 1px solid var(--border-subtle); backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; display: flex; flex-direction: column; }
         .flip-card.featured .flip-face { border: 2px solid var(--accent); box-shadow: 0 0 25px rgba(245, 158, 11, 0.15); }
         .flip-front .featured-tag { top: 14px; }
         .flip-back { transform: rotateY(180deg); background: linear-gradient(160deg, rgba(21,42,78,.98), rgba(10,22,42,.98)); }
@@ -170,7 +170,7 @@
         .flip-btn:hover { background: rgba(56,189,248,.25); }
         .flip-cta { background: var(--accent); color: #050b14; border: 1px solid var(--accent); }
         .flip-cta:hover { filter: brightness(1.08); }
-        @media (max-width: 700px) { .flip-card, .flip-inner { min-height: 512px; } .flip-face { padding: 1.15rem; } }
+        @media (max-width: 700px) { .flip-card, .flip-inner { min-height: 544px; } .flip-face { padding: 1.15rem; } }
         @media (prefers-reduced-motion: reduce) {
             .flip-inner { transition: none; transform: none !important; }
             .flip-face { transition: opacity .25s ease; }
@@ -439,9 +439,9 @@
                 <div class="flip-face flip-back" aria-hidden="true">
                     <div class="service-icon-wrap">⚡</div>
                     <h3>¿Qué es la electricidad en tu casa?</h3>
-                    <p>Es la energía que alimenta luces, enchufes y electrodomésticos. Una instalación segura protege a las personas y a los aparatos: cuadro eléctrico, diferenciales y protecciones deben funcionar correctamente.</p>
-                    <p>Reviso averías, modernizo cuadros y realizo montajes según la normativa REBT, explicándote antes qué hay que hacer y cuánto costará.</p>
-                    <p class="flip-tip">⚠️ Si salta el diferencial, huele a quemado o ves chispas, no manipules la instalación: baja el interruptor general y llámame.</p>
+                    <p>Es la energía que alimenta luces, enchufes y electrodomésticos. El cuadro eléctrico, los diferenciales y las protecciones deben funcionar bien para proteger a personas y aparatos.</p>
+                    <p>Reviso averías, modernizo cuadros y trabajo según la normativa REBT, explicándote antes el trabajo y el precio.</p>
+                    <p class="flip-tip">⚠️ Si salta el diferencial, huele a quemado o hay chispas, no toques la instalación: baja el general y llámame.</p>
                     <div class="flip-actions"><a class="flip-cta" href="#contacto">Pedir presupuesto</a><button type="button" class="flip-btn">↩ Volver</button></div>
                 </div>
               </div>
