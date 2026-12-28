@@ -330,9 +330,19 @@
         .faq-item summary::after { content: '+'; color: var(--accent); font-size: 1.25rem; line-height: 1; }
         .faq-item[open] summary::after { content: '−'; }
         .faq-item p { padding: 0 1.05rem 0.85rem; color: #cbd5e1; font-size: 0.94rem; }
-        .zone-box .zone-seo { color: #cbd5e1; max-width: 860px; margin: 0.85rem auto 0; font-size: 0.95rem; }
-        .cities-tags { gap: 0.65rem; }
-        .city-tag { padding: 0.55rem 1rem; border-radius: 50px; font-size: 0.92rem; }
+.zone-simple { max-width: 760px; margin: 0 auto; padding: 1.35rem 1.5rem; position: relative; overflow: hidden; box-shadow: 0 18px 45px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.06); }
+        .zone-simple::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(56,189,248,.22), transparent 55%), radial-gradient(circle at 85% 100%, rgba(245,158,11,.16), transparent 45%); pointer-events: none; }
+        .zone-pin { position: relative; width: 58px; height: 58px; margin: 0 auto 0.65rem; display: flex; align-items: center; justify-content: center; font-size: 1.65rem; border-radius: 50%; background: radial-gradient(circle, rgba(245,158,11,.28), rgba(245,158,11,.08) 62%, transparent 70%); border: 1px solid rgba(245,158,11,.55); box-shadow: 0 0 0 10px rgba(245,158,11,.06), 0 0 28px rgba(245,158,11,.35); }
+        .zone-simple h2, .zone-simple p { position: relative; }
+        .zone-simple h2 { margin-bottom: 0.35rem; }
+        .zone-simple .zone-main { color: var(--white); font-size: 1.12rem; font-weight: 800; }
+        .zone-simple .zone-main span { color: var(--accent); }
+        .zone-simple .zone-sub { color: #cbd5e1; margin-top: 0.35rem; font-size: 0.96rem; }
+        .zone-icons { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.9rem; }
+        .zone-icon-chip { display: inline-flex; align-items: center; gap: 0.42rem; padding: 0.48rem 0.78rem; border-radius: 999px; background: rgba(56,189,248,.10); border: 1px solid rgba(56,189,248,.35); color: var(--white); font-size: 0.9rem; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+        .zone-icon-chip .zi { font-size: 1.12rem; line-height: 1; }
+        .zone-icon-chip.zone-services { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.45); letter-spacing: .02em; }
+        @media (max-width: 700px) { .zone-simple { padding: 1.1rem 0.95rem; } .zone-icon-chip { font-size: 0.86rem; padding: 0.44rem 0.66rem; } }
         .mobile-cta { display: none; }
         @media (max-width: 900px) { .process-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 700px) {
@@ -705,20 +715,17 @@
 
     <!-- 8. ZONA DE COBERTURA -->
     <section id="zona" class="section reveal">
-        <div class="zone-box">
-            <h2>📍 Zona de Servicio</h2>
-            <p style="color: #cbd5e1; max-width: 650px; margin: 0.7rem auto 0;">Con base operativa en Cambrils, me desplazo a domicilio por la provincia de Tarragona:</p>
-            <div class="cities-tags">
-                <span class="city-tag">🏠 Cambrils</span>
-                <span class="city-tag">Salou</span>
-                <span class="city-tag">Reus</span>
-                <span class="city-tag">Tarragona</span>
-                <span class="city-tag">Vila-seca</span>
-                <span class="city-tag">Mont-roig del Camp</span>
-                <span class="city-tag">Vandellòs</span>
-                <span class="city-tag">L'Hospitalet de l'Infant</span>
+        <div class="zone-box zone-simple">
+            <div class="zone-pin" aria-hidden="true">📍</div>
+            <h2>Zona de Servicio</h2>
+            <p class="zone-main">🏠 Base en <span>Cambrils</span> · 📍 Provincia de Tarragona</p>
+            <p class="zone-sub">🚗 Me desplazo a domicilio por toda la provincia.</p>
+            <div class="zone-icons" aria-label="Zona y servicios">
+                <span class="zone-icon-chip"><span class="zi" aria-hidden="true">🏠</span> Base en Cambrils</span>
+                <span class="zone-icon-chip"><span class="zi" aria-hidden="true">📍</span> Provincia de Tarragona</span>
+                <span class="zone-icon-chip"><span class="zi" aria-hidden="true">🚗</span> Desplazamiento a domicilio</span>
+                <span class="zone-icon-chip zone-services"><span class="zi" aria-hidden="true">⚡💧❄️🔧</span> Electricidad · Fontanería · Clima · Reformas</span>
             </div>
-            <p class="zone-seo">Electricista y fontanero a domicilio en Cambrils, Salou, Reus, Tarragona, Vila-seca, Mont-roig del Camp, Vandellòs y L'Hospitalet de l'Infant: averías eléctricas, cuadros, iluminación LED, fugas, termos, grifos, aire acondicionado y mantenimiento para viviendas, apartamentos turísticos, comunidades y negocios.</p>
         </div>
     </section>
 
@@ -918,7 +925,7 @@
         <div class="faq-list">
             <details class="faq-item"><summary>¿El desplazamiento o el presupuesto tienen coste?</summary><p>La valoración inicial por foto o vídeo por WhatsApp no tiene coste. Si hace falta desplazarme para revisar el trabajo, te confirmo antes si el desplazamiento tiene coste y cuánto sería, para que decidas sin sorpresas.</p></details>
             <details class="faq-item"><summary>¿Entregas factura?</summary><p>Sí. Soy profesional autónomo y entrego factura con IVA, válida para particulares, seguros, comunidades, gestoría y empresas.</p></details>
-            <details class="faq-item"><summary>¿En qué zonas trabajas?</summary><p>Tengo base en Cambrils y trabajo a domicilio en Salou, Reus, Tarragona, Vila-seca, Mont-roig del Camp, Vandellòs, L'Hospitalet de l'Infant y otros puntos de la provincia de Tarragona según el trabajo.</p></details>
+            <details class="faq-item"><summary>¿En qué zonas trabajas?</summary><p>Tengo base en Cambrils y me desplazo a domicilio por toda la provincia de Tarragona.</p></details>
             <details class="faq-item"><summary>¿Atiendes urgencias? ¿Cuál es tu horario?</summary><p>Atiendo de lunes a viernes de 08:00 a 20:00. Los sábados trabajo con cita previa como servicio extra y los domingos permanezco cerrado. Si tienes una fuga o avería, envíame foto o vídeo por WhatsApp y te respondo lo antes posible dentro del horario.</p></details>
             <details class="faq-item"><summary>¿Pones tú los materiales?</summary><p>Puedo suministrar los materiales necesarios o trabajar con los que ya tengas, según el caso. En el presupuesto te confirmo qué materiales están incluidos para que el precio quede claro antes de empezar.</p></details>
         </div>
