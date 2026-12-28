@@ -362,6 +362,29 @@
         .lang-strip strong { color: var(--white); }
         @media (max-width: 900px) { .pro-grid { grid-template-columns: repeat(2, 1fr); } .info-grid { grid-template-columns: 1fr; } }
         @media (max-width: 520px) { .process-grid { grid-template-columns: 1fr; } .pro-grid { grid-template-columns: 1fr; } }
+        /* GUÍA RÁPIDA PARA TU CASA */
+        .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; align-items: start; }
+        .guide-card { background: rgba(15, 29, 54, 0.88); border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; }
+        .guide-card > summary { cursor: pointer; list-style: none; padding: 0.9rem 1rem; font-weight: 800; color: var(--white); display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; font-size: 1.02rem; }
+        .guide-card > summary::-webkit-details-marker { display: none; }
+        .guide-card > summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; line-height: 1; flex-shrink: 0; }
+        .guide-card[open] > summary::after { content: '−'; }
+        .guide-card[open] { border-color: rgba(245, 158, 11, 0.45); }
+        .guide-body { padding: 0 1rem 1rem; display: grid; gap: 0.75rem; }
+        .guide-body h4 { font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.3rem; }
+        .guide-body ul { list-style: none; display: grid; gap: 0.35rem; }
+        .guide-body li { color: #cbd5e1; font-size: 0.9rem; padding-left: 1.05rem; position: relative; }
+        .guide-body li::before { content: '•'; position: absolute; left: 0.15rem; color: #38bdf8; font-weight: 900; }
+        .guide-alert { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 10px; padding: 0.65rem 0.8rem; color: #fde68a; font-size: 0.9rem; }
+        .guide-theory { background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px; overflow: hidden; }
+        .guide-theory > summary { cursor: pointer; list-style: none; padding: 0.6rem 0.8rem; font-weight: 800; color: #bae6fd; font-size: 0.92rem; display: flex; justify-content: space-between; gap: 0.8rem; }
+        .guide-theory > summary::-webkit-details-marker { display: none; }
+        .guide-theory > summary::after { content: '+'; color: #38bdf8; font-size: 1.15rem; line-height: 1; }
+        .guide-theory[open] > summary::after { content: '−'; }
+        .guide-theory .theory-body { padding: 0 0.8rem 0.75rem; display: grid; gap: 0.45rem; }
+        .guide-theory p { color: #cbd5e1; font-size: 0.9rem; }
+        .guide-theory strong { color: var(--white); }
+        @media (max-width: 900px) { .guide-grid { grid-template-columns: 1fr; } }
     </style>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Vasyl MultiService", "url": "https://vasylmultiservice.com/", "telephone": "+34613390279", "email": "vasyl30p@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Cambrils", "addressRegion": "Tarragona", "addressCountry": "ES"}, "areaServed": "Provincia de Tarragona", "openingHours": "Mo-Fr 08:00-20:00", "priceRange": "€€"}</script>
 </head>
@@ -726,6 +749,164 @@
             </article>
         </div>
         <div class="lang-strip">🗣️ <strong>Atención en español y ucraniano.</strong> Escríbeme en el idioma que te resulte más cómodo; la factura y los documentos se entregan en español.</div>
+    </section>
+
+    <!-- GUÍA RÁPIDA PARA TU CASA -->
+    <section id="guia" class="section reveal">
+        <div class="section-header">
+            <h2>Guía rápida para tu casa</h2>
+            <p>Señales de avería, qué puedes mirar sin peligro y cuándo conviene llamar a un profesional. Toca cada tarjeta para abrirla.</p>
+        </div>
+        <div class="guide-grid">
+            <details class="guide-card" open>
+                <summary>⚡ Electricidad</summary>
+                <div class="guide-body">
+                    <div>
+                        <h4>🔎 Señales de avería</h4>
+                        <ul>
+                            <li>Salta el diferencial o un automático a menudo, sin motivo claro.</li>
+                            <li>Luces que parpadean, enchufes o interruptores que se calientan.</li>
+                            <li>Olor a quemado, zumbidos en el cuadro o chispas al enchufar.</li>
+                            <li>Una parte de la casa se queda sin luz y el resto funciona.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>✅ Qué puedes revisar sin peligro</h4>
+                        <ul>
+                            <li>Mirar el cuadro: qué interruptor ha bajado, sin abrirlo ni tocar cables.</li>
+                            <li>Desenchufar los aparatos de esa zona y probar a subir el interruptor una sola vez.</li>
+                            <li>Comprobar si el corte es solo en tu casa o también en los vecinos.</li>
+                            <li>Hacer una foto del cuadro para enviármela por WhatsApp.</li>
+                        </ul>
+                    </div>
+                    <div class="guide-alert">⚠️ Si huele a quemado, ves chispas o el diferencial salta enseguida al subirlo: no lo fuerces ni manipules la instalación. Baja el interruptor general si es seguro hacerlo y llámame.</div>
+                    <div>
+                        <h4>📞 Cuándo llamar a un profesional</h4>
+                        <ul>
+                            <li>El diferencial salta repetidamente o no se puede rearmar.</li>
+                            <li>Hay olor a quemado, chispas, calor en enchufes o cables dañados.</li>
+                            <li>Quieres ampliar el cuadro, añadir circuitos o modernizar una instalación antigua.</li>
+                        </ul>
+                    </div>
+                    <details class="guide-theory">
+                        <summary>📚 Teoría sencilla: cómo funciona la electricidad</summary>
+                        <div class="theory-body">
+                            <p><strong>Voltaje (V), corriente (A) y potencia (W).</strong> Imagina una manguera: el voltaje es la presión del agua, la corriente es cuánta agua pasa y la potencia es el trabajo total. Se relacionan así: <strong>W = V × A</strong>. En casa hay unos 230 V; un horno de 2.300 W consume unos 10 A.</p>
+                            <p><strong>Fase, neutro y tierra.</strong> La fase trae la energía, el neutro la devuelve y la tierra es el camino de seguridad: si algo falla, la corriente se va por la tierra en vez de pasar por una persona.</p>
+                            <p><strong>Diferencial y magnetotérmico no son lo mismo.</strong> El diferencial protege a las personas: detecta fugas de corriente y corta. El magnetotérmico protege los cables: corta si hay sobrecarga o cortocircuito.</p>
+                            <p><strong>Sección del cable y calor.</strong> Un cable fino con mucha corriente se calienta, como una manguera estrecha con mucha agua. Por eso cada circuito lleva su sección y su automático adecuados.</p>
+                            <p><strong>REBT.</strong> Es el reglamento español de instalaciones eléctricas de baja tensión: marca cómo deben hacerse las instalaciones para que sean seguras y legales.</p>
+                        </div>
+                    </details>
+                    <div>
+                        <h4>🛡️ Prevención</h4>
+                        <ul>
+                            <li>No sobrecargues regletas ni enchufes con muchos aparatos a la vez.</li>
+                            <li>Pulsa el botón de prueba del diferencial de vez en cuando: debe bajar; si no baja, avísame.</li>
+                            <li>Mantén el cuadro accesible y sin humedad alrededor.</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+            <details class="guide-card">
+                <summary>💧 Fontanería</summary>
+                <div class="guide-body">
+                    <div>
+                        <h4>🔎 Señales de avería</h4>
+                        <ul>
+                            <li>Goteos en grifos, cisterna que no para de cargar o manchas de humedad.</li>
+                            <li>Poca presión de agua o agua que tarda en calentar.</li>
+                            <li>Desagües lentos, malos olores o ruidos en las tuberías.</li>
+                            <li>El termo gotea, hace ruido o el agua sale tibia.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>✅ Qué puedes revisar sin peligro</h4>
+                        <ul>
+                            <li>Localizar de dónde viene el agua y poner un cubo o toalla para limitar el daño.</li>
+                            <li>Cerrar la llave de paso de ese baño/cocina o la general de la vivienda si la fuga es importante.</li>
+                            <li>Revisar si el goteo viene de un latiguillo, del sifón o de la cisterna, solo mirando, sin desmontar.</li>
+                            <li>Enviarme foto o vídeo corto de la fuga por WhatsApp.</li>
+                        </ul>
+                    </div>
+                    <div class="guide-alert">⚠️ Ante una fuga importante: cierra la llave de paso general, no uses ese baño o cocina y avísame. Si el agua llega a enchufes o al cuadro eléctrico, no toques nada eléctrico con las manos mojadas.</div>
+                    <div>
+                        <h4>📞 Cuándo llamar a un profesional</h4>
+                        <ul>
+                            <li>La fuga no para al cerrar la llave de paso o viene de dentro de la pared.</li>
+                            <li>El termo pierde agua, no calienta o salta su protección.</li>
+                            <li>Hay atascos repetidos, mal olor constante o humedad que crece.</li>
+                        </ul>
+                    </div>
+                    <details class="guide-theory">
+                        <summary>📚 Teoría sencilla: cómo funciona la fontanería</summary>
+                        <div class="theory-body">
+                            <p><strong>Presión y caudal.</strong> La presión es la fuerza con la que empuja el agua; el caudal es cuánta agua sale por minuto. Puedes tener buena presión y poco caudal si una tubería está obstruida o es muy fina.</p>
+                            <p><strong>Agua fría, caliente y desagüe.</strong> El agua llega con presión por las tuberías de entrada, el termo la calienta y el desagüe se la lleva por gravedad, sin presión, hacia el alcantarillado.</p>
+                            <p><strong>Estanqueidad.</strong> Es que todo quede hermético: juntas, roscas y latiguillos bien sellados. Una junta gastada gotea aunque la tubería esté perfecta.</p>
+                            <p><strong>Sifón.</strong> La curva bajo el lavabo guarda un poco de agua que bloquea los malos olores del desagüe. Si se seca o se atasca, huele o desagua lento.</p>
+                        </div>
+                    </details>
+                    <div>
+                        <h4>🛡️ Prevención</h4>
+                        <ul>
+                            <li>Saber dónde está la llave de paso general y comprobar que cierra bien.</li>
+                            <li>No tirar toallitas, aceites ni restos de comida por el desagüe.</li>
+                            <li>Revisar de vez en cuando latiguillos y juntas bajo fregadero y lavabo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+            <details class="guide-card">
+                <summary>❄️ Clima y mantenimiento</summary>
+                <div class="guide-body">
+                    <div>
+                        <h4>🔎 Señales de avería</h4>
+                        <ul>
+                            <li>El aire acondicionado enfría poco, gotea por dentro o huele mal.</li>
+                            <li>Ruidos nuevos en el split o en la unidad exterior.</li>
+                            <li>Persianas que se atascan, correas gastadas o lamas torcidas.</li>
+                            <li>Cerraduras duras, puertas que rozan o silicona de baño ennegrecida.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>✅ Qué puedes revisar sin peligro</h4>
+                        <ul>
+                            <li>Comprobar el mando: pilas, modo frío/calor y temperatura elegida.</li>
+                            <li>Mirar si los filtros del split están sucios; se pueden retirar y limpiar según el manual del equipo, con el aparato apagado.</li>
+                            <li>Ver que nada tape la salida de aire ni la unidad exterior.</li>
+                            <li>En persianas, no forzar: si se atasca, déjala como está y avísame.</li>
+                        </ul>
+                    </div>
+                    <div class="guide-alert">⚠️ No abras el equipo de aire ni manipules gas refrigerante o conexiones eléctricas: eso requiere un profesional. Si gotea agua cerca de enchufes, apaga el equipo y avísame.</div>
+                    <div>
+                        <h4>📞 Cuándo llamar a un profesional</h4>
+                        <ul>
+                            <li>El aire no enfría tras limpiar filtros o gotea por el interior.</li>
+                            <li>Quieres instalar, mover o sustituir un equipo de clima.</li>
+                            <li>Persianas, cerraduras o arreglos que afectan a la seguridad de la vivienda.</li>
+                        </ul>
+                    </div>
+                    <details class="guide-theory">
+                        <summary>📚 Teoría sencilla: cómo funciona el clima</summary>
+                        <div class="theory-body">
+                            <p><strong>El aire no crea frío: mueve calor.</strong> En modo frío, el equipo recoge el calor de dentro y lo echa fuera; en modo calor hace lo contrario, como una bomba que traslada calor de un sitio a otro.</p>
+                            <p><strong>Filtros.</strong> Atrapan polvo antes de que entre en el equipo. Si están sucios, pasa menos aire, enfría peor, gasta más y puede gotear por condensación.</p>
+                            <p><strong>Condensación.</strong> Al enfriar aire húmedo se forma agua, igual que en un vaso frío. Esa agua debe salir por su tubo de desagüe; si se atasca, gotea dentro de casa.</p>
+                            <p><strong>Mantenimiento.</strong> Filtros limpios, salida de aire libre y revisión periódica alargan la vida del equipo y bajan el consumo.</p>
+                        </div>
+                    </details>
+                    <div>
+                        <h4>🛡️ Prevención</h4>
+                        <ul>
+                            <li>Limpiar los filtros del aire antes de la temporada de calor.</li>
+                            <li>Revisar siliconas de baño y cocina: si están negras o despegadas, conviene renovarlas.</li>
+                            <li>En pisos turísticos o segundas residencias, una revisión antes de la temporada evita averías con huéspedes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </div>
     </section>
 
     <!-- PREGUNTAS FRECUENTES -->
