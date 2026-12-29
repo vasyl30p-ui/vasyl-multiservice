@@ -966,6 +966,8 @@
                     <div class="form-group">
                         <label>Descripción del trabajo o avería *</label>
                         <textarea id="clientDesc" rows="3" class="form-control" placeholder="Explícame brevemente qué necesitas reparar o instalar..." required></textarea>
+                        <button type="button" id="voiceDescBtn" class="btn" style="margin-top:8px;width:100%;background:linear-gradient(135deg,#0e7c86,#14b8c4);color:#fff;border:2px solid rgba(255,183,71,.8);box-shadow:0 0 14px rgba(20,184,196,.45);font-weight:700">🎙️ Dictar por voz</button>
+                        <p id="voiceDescHint" style="margin:6px 0 0;font-size:.85em;opacity:.85">Pulsa el botón y habla: tu voz se convierte en texto en la descripción. Puedes corregirlo antes de enviar.</p>
                     </div>
                     <div class="privacy-check">
                         <input type="checkbox" id="privacyAccept" required>
@@ -1180,5 +1182,32 @@
             });
         });
     </script>
+<script>
+(function(){
+  var btn=document.getElementById('voiceDescBtn');
+  var hint=document.getElementById('voiceDescHint');
+  var field=document.getElementById('clientDesc');
+  if(!btn||!field)return;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){btn.disabled=true;btn.textContent='🎙️ Voz no disponible en este navegador';return;}
+  var rec=null,listening=false;
+  btn.addEventListener('click',function(){
+    if(listening&&rec){rec.stop();return;}
+    rec=new SR();
+    rec.lang=(navigator.language||'es').toLowerCase().indexOf('uk')===0?'uk-UA':'es-ES';
+    rec.interimResults=false;rec.continuous=false;
+    rec.onstart=function(){listening=true;btn.textContent='🔴 Escuchando... pulsa para parar';};
+    rec.onresult=function(e){
+      var text='';
+      for(var i=0;i<e.results.length;i++){text+=e.results[i][0].transcript;}
+      text=text.trim();
+      if(text){field.value=(field.value?field.value.replace(/\s+$/,'')+' ':'')+text;field.focus();}
+    };
+    rec.onerror=function(){hint.textContent='No se pudo escuchar. Revisa el permiso del micrófono o escribe el texto.';};
+    rec.onend=function(){listening=false;btn.textContent='🎙️ Dictar por voz';};
+    try{rec.start();}catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
