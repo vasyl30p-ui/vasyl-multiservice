@@ -37,6 +37,16 @@ h1{font-size:2.6rem;line-height:1.2;margin-bottom:1.1rem}h1 span{color:var(--acc
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;text-align:left}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem}
 .card h3{margin-bottom:.45rem;font-size:1.05rem}.card p{color:var(--muted);font-size:.95rem}
+.guide{margin:0 0 3rem;text-align:left;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(245,158,11,.10));border:1px solid rgba(56,189,248,.45);border-radius:18px;padding:1.6rem;box-shadow:0 10px 34px rgba(56,189,248,.16)}
+.guide h2{text-align:center;font-size:1.7rem;margin-bottom:.5rem}.guide .guide-lead{text-align:center;color:#cbd5e1;max-width:720px;margin:0 auto 1.4rem}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.guide-card{background:rgba(5,11,20,.55);border:1px solid var(--border);border-top:4px solid var(--blue);border-radius:14px;padding:1.15rem}
+.guide-card:nth-child(2){border-top-color:var(--accent)}.guide-card:nth-child(3){border-top-color:#34d399}.guide-card:nth-child(4){border-top-color:#a78bfa}
+.guide-card h3{margin-bottom:.45rem;font-size:1.05rem}.guide-card p,.guide-card li{color:var(--muted);font-size:.95rem}.guide-card ol{padding-left:1.2rem}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:1.3rem 0 .8rem}
+.flow span.step{background:var(--card);border:1.5px solid var(--blue);color:#fff;font-weight:800;border-radius:999px;padding:.45rem .8rem;font-size:.92rem}
+.flow span.arrow{color:var(--accent);font-weight:900}
+.guide-note{color:#cbd5e1;margin-top:.6rem}
 .privacy{margin-top:2.2rem;color:#cbd5e1}
 .privacy strong{color:#fff}
 footer{text-align:center;color:var(--muted);padding:2rem 5%;font-size:.88rem;border-top:1px solid var(--border)}
@@ -56,8 +66,33 @@ footer a{color:#cbd5e1;text-decoration:none}
   <div class="buttons">
     <a class="btn btn-main" href="https://app.vasylmultiservice.com/registro">Empezar gratis 14 días</a>
     <a class="btn btn-ghost" href="https://app.vasylmultiservice.com/demo">👀 Ver demo sin registrarte</a>
+    <a class="btn btn-ghost" href="#guia">📖 Guía rápida</a>
     <a class="btn btn-ghost" href="https://app.vasylmultiservice.com/login">Entrar</a>
   </div>
+  <section class="guide" id="guia" aria-label="Guía rápida de FaenaPro">
+    <h2>📖 Guía rápida: qué es FaenaPro</h2>
+    <p class="guide-lead">Sin registrarte, en un minuto: para quién es, qué puedes hacer y cómo va un trabajo de principio a fin.</p>
+    <div class="guide-grid">
+      <article class="guide-card"><h3>👷 1. Para quién es</h3><p>Para electricistas, fontaneros y otros profesionales en España que trabajan solos o con un equipo pequeño y quieren llevar su trabajo desde el móvil, no en una libreta y chats sueltos.</p></article>
+      <article class="guide-card"><h3>📱 2. Qué es</h3><p>Tu gabinete de profesional: clientes, obras, presupuestos, facturas, materiales, fotos, notas y cobros, todo en un solo sitio.</p></article>
+      <article class="guide-card"><h3>🚀 3. Cómo empezar</h3><ol><li>Mira la demo sin registrarte: datos inventados, no se guarda nada.</li><li>Crea tu cuenta: 14 días gratis, sin tarjeta.</li><li>Pon tus datos y tus precios una vez, y haz tu primer presupuesto.</li></ol></article>
+      <article class="guide-card"><h3>💳 4. Suscripción, sin sorpresas</h3><p>Después de los 14 días: desde 11 €/mes, pago único y sin cobros automáticos. Pagas solo si decides seguir. Tu factura llega a tu correo y está en tu gabinete, en Más → Suscripción → «Mi factura».</p></article>
+    </div>
+    <h3 style="margin-top:1.5rem">🔁 El camino de un trabajo</h3>
+    <div class="flow" aria-label="Cliente, obra, presupuesto, WhatsApp y firma, anticipo, materiales fotos y notas, factura, cobro">
+      <span class="step">👤 Cliente</span><span class="arrow">→</span>
+      <span class="step">🔧 Obra</span><span class="arrow">→</span>
+      <span class="step">📄 Presupuesto</span><span class="arrow">→</span>
+      <span class="step">💬 WhatsApp y firma</span><span class="arrow">→</span>
+      <span class="step">💶 Anticipo</span><span class="arrow">→</span>
+      <span class="step">🛒📷🎙️ Materiales, fotos y notas</span><span class="arrow">→</span>
+      <span class="step">🧾 Factura</span><span class="arrow">→</span>
+      <span class="step">✅ Cobro</span>
+    </div>
+    <p class="guide-note">El cliente recibe el presupuesto por WhatsApp y lo firma con el dedo desde un enlace, sin registrarse. Tú ves la firma y la fecha en tu gabinete.</p>
+    <p class="guide-note">🔒 <strong style="color:#fff">Quién ve qué:</strong> cada profesional ve solo sus clientes, precios, fotos y documentos. Tu cliente ve solo su presupuesto con su enlace. Otros profesionales no ven tus datos; la comunidad es el único espacio compartido y ahí no se publican datos de clientes.</p>
+    <p class="guide-note">Además: lista de materiales y búsqueda en tiendas, calculadoras de cable y beneficio, notas con carpetas y recordatorios, equipo con roles y guardar tus datos en tu dispositivo. <a href="https://app.vasylmultiservice.com/guia" style="color:var(--blue);font-weight:800">Abrir la guía completa en FaenaPro →</a></p>
+  </section>
   <div class="grid">
     <div class="card"><h3>🧾 Presupuesto en minutos</h3><p>Tus precios, materiales, IVA y anticipo calculados al momento, con tu margen a la vista.</p></div>
     <div class="card"><h3>✍️ Firma y anticipo</h3><p>El cliente acepta y firma desde un enlace, sin registrarse y sin instalar nada.</p></div>
