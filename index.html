@@ -1203,7 +1203,7 @@
       text=text.trim();
       if(text){field.value=(field.value?field.value.replace(/\s+$/,'')+' ':'')+text;field.focus();}
     };
-    rec.onerror=function(){hint.textContent='No se pudo escuchar. Revisa el permiso del micrófono o escribe el texto.';};
+    rec.onerror=function(e){hint.textContent='No se pudo escuchar ('+(e.error||'error')+'). Toca el icono junto a la dirección, Permisos, Micrófono: Permitir. O escribe el texto.';};
     rec.onend=function(){listening=false;btn.textContent='🎙️ Dictar por voz';};
     try{rec.start();}catch(e){}
   });
