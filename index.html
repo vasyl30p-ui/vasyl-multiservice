@@ -15,6 +15,13 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Vasyl MultiService | Electricidad, Fontanería, Clima y Reformas en Tarragona">
     <meta name="twitter:description" content="Electricidad, fontanería, aire acondicionado y reparaciones en Cambrils y la provincia de Tarragona. Autónomo dado de alta · Factura con IVA.">
+    <meta property="og:image" content="https://vasylmultiservice.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:image" content="https://vasylmultiservice.com/og-image.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -273,6 +280,7 @@
         .privacy-check input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
         .privacy-check a { color: var(--accent); text-decoration: underline; cursor: pointer; }
         .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+        .form-anti-spam { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 
         .schedule-list { list-style: none; margin-bottom: 1rem; }
         .schedule-list li { display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12); font-size: 0.95rem; }
@@ -944,15 +952,15 @@
                 <form id="quoteForm">
                     <div class="form-group">
                         <label>Tu Nombre *</label>
-                        <input type="text" id="clientName" class="form-control" placeholder="Ej. Carlos García" required>
+                        <input type="text" id="clientName" class="form-control" placeholder="Ej. Carlos García" minlength="2" maxlength="80" autocomplete="name" required>
                     </div>
                     <div class="form-group">
                         <label>Teléfono de contacto (Opcional, para llamarte)</label>
-                        <input type="tel" id="clientPhone" class="form-control" placeholder="Ej. 600 123 456">
+                        <input type="tel" id="clientPhone" class="form-control" placeholder="Ej. 600 123 456" maxlength="24" autocomplete="tel" inputmode="tel">
                     </div>
                     <div class="form-group">
                         <label>Localidad / Población *</label>
-                        <input type="text" id="clientCity" class="form-control" placeholder="Ej. Cambrils, Tarragona..." required>
+                        <input type="text" id="clientCity" class="form-control" placeholder="Ej. Cambrils, Tarragona..." minlength="2" maxlength="100" autocomplete="address-level2" required>
                     </div>
                     <div class="form-group">
                         <label>Tipo de Servicio *</label>
@@ -965,7 +973,7 @@
                     </div>
                     <div class="form-group">
                         <label>Descripción del trabajo o avería *</label>
-                        <textarea id="clientDesc" rows="3" class="form-control" placeholder="Explícame brevemente qué necesitas reparar o instalar..." required></textarea>
+                        <textarea id="clientDesc" rows="3" class="form-control" placeholder="Explícame brevemente qué necesitas reparar o instalar..." minlength="10" maxlength="800" required></textarea>
                         <button type="button" id="voiceDescBtn" class="btn" style="margin-top:8px;width:100%;background:linear-gradient(135deg,#0e7c86,#14b8c4);color:#fff;border:2px solid rgba(255,183,71,.8);box-shadow:0 0 14px rgba(20,184,196,.45);font-weight:700">🎙️ Dictar por voz</button>
                         <p id="voiceDescHint" style="margin:6px 0 0;font-size:.85em;opacity:.85">Pulsa el botón y habla: tu voz se convierte en texto en la descripción. Puedes corregirlo antes de enviar.</p>
                     </div>
@@ -976,6 +984,10 @@
                     <div class="form-actions">
                         <button type="button" onclick="sendToMessenger('whatsapp')" class="btn btn-whatsapp">💬 Enviar por WhatsApp</button>
                         <button type="button" onclick="sendToMessenger('telegram')" class="btn btn-telegram">✈️ Enviar por Telegram</button>
+                    </div>
+                    <div class="form-anti-spam" aria-hidden="true">
+                        <label for="quoteWebsite">No rellenar</label>
+                        <input type="text" id="quoteWebsite" tabindex="-1" autocomplete="off">
                     </div>
                 </form>
             </div>
@@ -1125,7 +1137,15 @@
             window.open(WA_BASE + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         }
 
+        let lastQuoteSendAt = 0;
+
         function sendToMessenger(platform) {
+            if (document.getElementById('quoteWebsite').value.trim()) return;
+            const now = Date.now();
+            if (now - lastQuoteSendAt < 8000) {
+                alert('Por favor, espera unos segundos antes de enviar otra solicitud.');
+                return;
+            }
             const name = document.getElementById('clientName').value.trim();
             const phone = document.getElementById('clientPhone').value.trim();
             const city = document.getElementById('clientCity').value.trim();
@@ -1133,8 +1153,12 @@
             const desc = document.getElementById('clientDesc').value.trim();
             const accepted = document.getElementById('privacyAccept').checked;
 
-            if (!name || !city || !desc) {
-                alert('Por favor, rellena tu nombre, localidad y descripción del trabajo.');
+            if (name.length < 2 || city.length < 2 || desc.length < 10) {
+                alert('Completa nombre, localidad y descripción (mínimo 10 caracteres).');
+                return;
+            }
+            if (phone && !/^(?:\+?[0-9][0-9\s().-]{6,23})$/.test(phone)) {
+                alert('Introduce un teléfono válido o deja el campo vacío.');
                 return;
             }
             if (!accepted) {
@@ -1146,6 +1170,7 @@
             const text = `Hola Vasyl, solicito presupuesto:\n• Nombre: ${name}${phoneLine}\n• Localidad: ${city}\n• Servicio: ${service}\n• Detalles: ${desc}`;
             const encoded = encodeURIComponent(text);
 
+            lastQuoteSendAt = now;
             if (platform === 'whatsapp') {
                 window.open(WA_BASE + '?text=' + encoded, '_blank', 'noopener,noreferrer');
             } else {
