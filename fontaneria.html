@@ -41,6 +41,7 @@
 
         .modal-bg { display: none; position: fixed; z-index: 2500; inset: 0; background: rgba(5, 11, 20, 0.95); justify-content: center; align-items: center; padding: 1.5rem; }
         .modal-bg img { max-width: 92%; max-height: 85vh; border-radius: 12px; border: 2px solid var(--accent); }
+        .photo-caption { padding: 0.7rem 0.9rem; font-weight: 700; font-size: 0.95rem; color: var(--text-main); }
         .modal-close { position: absolute; top: 20px; right: 30px; color: var(--white); font-size: 2.5rem; cursor: pointer; font-weight: bold; }
     </style>
 </head>
@@ -53,7 +54,7 @@
     <section class="section">
         <div class="section-header">
             <h1>💧 Fontanería</h1>
-            <p>Reparación de fugas, termos eléctricos, grifería y sanitarios.</p>
+            <p>Reparación de fugas, termos eléctricos, grifería, sanitarios y paneles solares para agua caliente.</p>
         </div>
 
         <!-- Сюди фото будуть додаватися автоматично -->
@@ -66,7 +67,14 @@
     </div>
 
     <script>
-        const PHOTOS = ["media/fontaneria/foto1.jpeg", "media/fontaneria/foto2.jpeg"];
+        const PHOTOS = [
+            { src: "media/fontaneria/solar1.svg", caption: "☀️ Paneles solares para agua caliente: estructura de aluminio" },
+            { src: "media/fontaneria/solar2.svg", caption: "☀️ Paneles solares para agua caliente: montaje en tejado" },
+            { src: "media/fontaneria/solar3.svg", caption: "☀️ Paneles solares para agua caliente instalados" },
+            { src: "media/fontaneria/solar4.svg", caption: "☀️ Instalación solar para agua caliente terminada" },
+            { src: "media/fontaneria/foto1.jpeg", caption: "💧 Trabajo de fontanería" },
+            { src: "media/fontaneria/foto2.jpeg", caption: "💧 Trabajo de fontanería" }
+        ];
         const gallery = document.getElementById('autoGallery');
         if (!PHOTOS.length) {
             const p = document.createElement('p');
@@ -74,12 +82,16 @@
             p.style.color = 'var(--text-muted)';
             gallery.appendChild(p);
         }
-        PHOTOS.forEach((src, i) => {
+        PHOTOS.forEach((photo) => {
+            const src = photo.src;
             const div = document.createElement('div');
             div.className = 'photo-item';
             const img = document.createElement('img');
-            img.src = src; img.alt = "Trabajo de fontanería" + ' ' + (i + 1); img.loading = 'lazy';
+            img.src = src; img.alt = photo.caption; img.loading = 'lazy';
             div.appendChild(img);
+            const cap = document.createElement('p');
+            cap.className = 'photo-caption'; cap.textContent = photo.caption;
+            div.appendChild(cap);
             div.onclick = () => {
                 document.getElementById('lb-img').src = src;
                 document.getElementById('lb-img').alt = img.alt;
